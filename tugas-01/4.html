@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Volunteer Sign Up Form</title>
+    <style>
+        /* Gaya CSS dasar untuk formulir */
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f9;
+            display: flex;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .form-container {
+            background-color: #fff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            max-width: 600px;
+            width: 100%;
+        }
+
+        h1 {
+            text-align: left;
+            color: #333;
+            margin-bottom: 5px;
+            font-size: 1.5em;
+        }
+
+        p.subtitle {
+            margin-bottom: 20px;
+            color: #666;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-row {
+            display: flex;
+            gap: 20px;
+        }
+
+        .form-row .form-group {
+            flex: 1;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="tel"],
+        input[type="date"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box; 
+        }
+
+        /* Bagian Ketersediaan dan Waktu */
+        h3 {
+            margin-top: 25px;
+            margin-bottom: 5px;
+            color: #333;
+            font-size: 1.2em;
+        }
+
+        .section-subtitle {
+            margin-bottom: 15px;
+            color: #666;
+            font-size: 0.9em;
+        }
+        
+        /* Checkbox Days Available */
+        .days-checkboxes {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .days-checkboxes label {
+            font-weight: normal;
+            display: flex;
+            align-items: center;
+            width: 30%; /* Untuk memastikan 3 kolom */
+        }
+
+        .days-checkboxes input[type="checkbox"] {
+            margin-right: 5px;
+        }
+        
+        .time-group input[type="text"] {
+            text-align: center; /* Untuk meniru tampilan di gambar */
+        }
+        
+        /* Skills and Experience */
+        .skills-notes {
+            color: #999;
+            font-size: 0.85em;
+            margin-top: 5px;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        /* Interests Checkboxes */
+        .interests-row {
+            display: flex;
+            gap: 50px;
+            margin-top: 10px;
+        }
+
+        .interest-column {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .interest-column label {
+            font-weight: normal;
+            display: flex;
+            align-items: center;
+            margin-bottom: 5px;
+        }
+
+        .interest-column input[type="checkbox"] {
+            margin-right: 5px;
+        }
+
+        /* Checkbox Persetujuan */
+        .agreement-checkbox {
+            margin-top: 20px;
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .agreement-checkbox label {
+            font-weight: normal;
+            margin-left: 5px;
+        }
+
+        button {
+            background-color: #007bff;
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            width: 100%;
+            font-size: 1.1em;
+        }
+
+        button:hover {
+            background-color: #0056b3;
+        }
+    </style>
+</head>
+<body>
+
+<div class="form-container">
+    <h1>Volunteer Sign Up Form</h1>
+    <p class="subtitle">Please fill out the following form to become a volunteer.</p>
+
+    <form action="#" method="post">
+        <div class="form-row">
+            <div class="form-group">
+                <label for="first-name">First Name</label>
+                <input type="text" id="first-name" name="first-name" placeholder="Enter your first name" required>
+            </div>
+            <div class="form-group">
+                <label for="last-name">Last Name</label>
+                <input type="text" id="last-name" name="last-name" placeholder="Enter your last name" required>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" placeholder="Enter your email address" required>
+        </div>
+
+        <div class="form-group">
+            <label for="phone">Phone Number</label>
+            <input type="tel" id="phone" name="phone" placeholder="Enter your phone number" required>
+        </div>
+        
+        <div class="form-group">
+            <label for="dob">Date of Birth</label>
+            <input type="date" id="dob" name="dob">
+        </div>
+
+        <div class="form-group">
+            <label for="role">Preferred Volunteer Role</label>
+            <select id="role" name="role" required>
+                <option value="">Select your preferred volunteer role</option>
+                <option value="Admin">Administrative Support</option>
+                <option value="Field">Field Work</option>
+                <option value="Events">Event Planning</option>
+            </select>
+        </div>
+
+        <h3>Availability</h3>
+        <p class="section-subtitle">Select the days you are available to volunteer.</p>
+        
+        <div class="form-group">
+            <label>Days Available</label>
+            <div class="days-checkboxes">
+                <label><input type="checkbox" name="days[]" value="Monday"> Monday</label>
+                <label><input type="checkbox" name="days[]" value="Tuesday"> Tuesday</label>
+                <label><input type="checkbox" name="days[]" value="Wednesday"> Wednesday</label>
+                <label><input type="checkbox" name="days[]" value="Thursday"> Thursday</label>
+                <label><input type="checkbox" name="days[]" value="Friday"> Friday</label>
+                <label><input type="checkbox" name="days[]" value="Saturday"> Saturday</label>
+                <label><input type="checkbox" name="days[]" value="Sunday"> Sunday</label>
+            </div>
+        </div>
+
+        <div class="form-row time-group">
+            <div class="form-group">
+                <label for="start-time">Available Start Time</label>
+                <input type="text" id="start-time" name="start-time" value="09:00 AM">
+            </div>
+            <div class="form-group">
+                <label for="end-time">Available End Time</label>
+                <input type="text" id="end-time" name="end-time" value="17:00 AM">
+            </div>
+        </div>
+        
+        <h3>Skills and Interests</h3>
+
+        <div class="form-group">
+            <label for="skills">Skills and Experience</label>
+            <input type="text" id="skills" name="skills" placeholder="Enter your skills and experience." required>
+            <textarea id="skills-desc" name="skills-desc" rows="3" placeholder="Please describe your skills and experience, if any, that would be relevant to the volunteer role."></textarea>
+        </div>
+        
+        <div class="form-group">
+            <label>Interests</label>
+            <p class="section-subtitle">Select your interests.</p>
+            <div class="interests-row">
+                <div class="interest-column">
+                    <label><input type="checkbox" name="interests[]" value="Animals"> Animals</label>
+                    <label><input type="checkbox" name="interests[]" value="Elderly"> Elderly</label>
+                    <label><input type="checkbox" name="interests[]" value="Health"> Health</label>
+                    <label><input type="checkbox" name="interests[]" value="Poverty"> Poverty</label>
+                </div>
+                <div class="interest-column">
+                    <label><input type="checkbox" name="interests[]" value="Children"> Children</label>
+                    <label><input type="checkbox" name="interests[]" value="Environment"> Environment</label>
+                    <label><input type="checkbox" name="interests[]" value="Homeless

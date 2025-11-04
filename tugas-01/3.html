@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulir Pendaftaran Keanggotaan</title>
+    <style>
+        /* Gaya CSS dasar untuk formulir */
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f9;
+            display: flex;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .form-container {
+            background-color: #fff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            max-width: 600px;
+            width: 100%;
+        }
+
+        h1 {
+            text-align: left;
+            color: #333;
+            margin-bottom: 5px;
+        }
+
+        p.subtitle {
+            margin-bottom: 20px;
+            color: #666;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-row {
+            display: flex;
+            gap: 20px;
+        }
+
+        .form-row .form-group {
+            flex: 1;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="tel"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box; /* Agar padding tidak menambah lebar */
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+        
+        /* Gaya untuk Pilihan Keanggotaan (Radio Buttons) */
+        .membership-type-group {
+            display: flex;
+            gap: 20px;
+        }
+
+        .membership-type-group label {
+            font-weight: normal;
+            display: flex;
+            align-items: center;
+        }
+        
+        .membership-type-group input[type="radio"] {
+            margin-right: 5px;
+        }
+
+        /* Gaya untuk Kepentingan (Checkboxes) */
+        .interests-group {
+            margin-top: 15px;
+        }
+
+        .interests-group h3 {
+            margin-top: 0;
+            margin-bottom: 10px;
+        }
+
+        .interests-row {
+            display: flex;
+            gap: 50px;
+        }
+
+        .interest-column {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .interest-column label {
+            font-weight: normal;
+            display: flex;
+            align-items: center;
+            margin-bottom: 5px;
+        }
+
+        .interest-column input[type="checkbox"] {
+            margin-right: 5px;
+        }
+
+
+        h3 {
+            margin-top: 25px;
+            margin-bottom: 5px;
+            color: #333;
+            font-size: 1.1em;
+        }
+
+        /* Gaya untuk Checkbox Persetujuan */
+        .checkbox-group {
+            margin-top: 20px;
+            display: flex;
+            align-items: center;
+        }
+
+        .checkbox-group label {
+            font-weight: normal;
+            margin-left: 5px;
+        }
+
+        button {
+            background-color: #007bff;
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            width: 100%;
+            font-size: 1.1em;
+            margin-top: 20px;
+        }
+
+        button:hover {
+            background-color: #0056b3;
+        }
+    </style>
+</head>
+<body>
+
+<div class="form-container">
+    <h1>Membership Registration Form</h1>
+    <p class="subtitle">Please fill out the form below to become a member.</p>
+
+    <form action="#" method="post">
+        <div class="form-row">
+            <div class="form-group">
+                <label for="first-name">First Name</label>
+                <input type="text" id="first-name" name="first-name" placeholder="Enter your first name" required>
+            </div>
+            <div class="form-group">
+                <label for="last-name">Last Name</label>
+                <input type="text" id="last-name" name="last-name" placeholder="Enter your last name" required>
+            </div>
+        </div>
+
+        <div class="form-row">
+            <div class="form-group">
+                <label for="email">Email Address</label>
+                <input type="email" id="email" name="email" placeholder="Enter your email address..." required>
+            </div>
+            <div class="form-group">
+                <label for="phone">Phone Number</label>
+                <input type="tel" id="phone" name="phone" placeholder="Enter your phone nu..." required>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label for="address-1">Address Line 1</label>
+            <input type="text" id="address-1" name="address-1" placeholder="Enter your address line 1" required>
+        </div>
+
+        <div class="form-group">
+            <label for="address-2">Address Line 2</label>
+            <input type="text" id="address-2" name="address-2" placeholder="Enter your address line 2">
+        </div>
+
+        <div class="form-group">
+            <label for="country">Country</label>
+            <select id="country" name="country" required>
+                <option value="US" selected>United States of America</option>
+                <option value="ID">Indonesia</option>
+                </select>
+        </div>
+
+        <div class="form-group">
+            <label>Membership Type</label>
+            <div class="membership-type-group">
+                <label><input type="radio" name="membership-type" value="Basic" checked> Basic</label>
+                <label><input type="radio" name="membership-type" value="Premium"> Premium</label>
+                <label><input type="radio" name="membership-type" value="Elite"> Elite</label>
+            </div>
+        </div>
+
+        <div class="interests-group">
+            <h3>Interests</h3>
+            <label>Favorite Sports</label>
+            <div class="interests-row">
+                <div class="interest-column">
+                    <label><input type="checkbox" name="sports[]" value="Football"> Football</label>
+                    <label><input type="checkbox" name="sports[]" value="Baseball"> Baseball</label>
+                    <label><input type="checkbox" name="sports[]" value="Soccer"> Soccer</label>
+                </div>
+                <div class="interest-column">
+                    <label><input type="checkbox" name="sports[]" value="Basketball"> Basketball</label>
+                    <label><input type="checkbox" name="sports[]" value="Hockey"> Hockey</label>
+                    <label><input type="checkbox" name="sports[]" value="Other"> Other</label>
+                </div>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <h3>Why do you want to become a member?</h3>
+            <textarea id="reason" name="reason" placeholder="Please tell us why you want to join"></textarea>
+        </div>
+
+        <div class="checkbox-group">
+            <input type="checkbox" id="agree" name="agree" required>
+            <label for="agree">I agree to the terms and conditions.</label>
+        </div>
+
+        <button type="submit">Submit Registration</button>
+    </form>
+</div>
+
+</body>
+</html>
